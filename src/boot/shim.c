@@ -88,7 +88,7 @@ EFI_STATUS shim_load_image(
 
         // TODO: drop lock protocol and just use plain BS->LoadImage once Shim < 16 is no longer supported
 
-        bool have_shim = shim_loaded() && !shim_loader_available();
+        bool have_shim = shim_loaded() && (!shim_loader_available() || secure_boot_mode() == SECURE_BOOT_TAINTED);
 
         if (have_shim)
                 install_security_override(shim_validate, /* validator_ctx= */ NULL);
